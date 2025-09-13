@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel - Explore the World</title>
+    <link rel="stylesheet" href="travel-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Wanderlust</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">Discover</span>
+                <span class="title-line">Amazing</span>
+                <span class="title-line highlight">Places</span>
+            </h1>
+            <p class="hero-subtitle">Embark on unforgettable journeys to the world's most breathtaking destinations</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('destinations')">
+                    <i class="fas fa-compass"></i>
+                    Explore Now
+                </button>
+                <button class="btn btn-secondary" onclick="openVideoModal()">
+                    <i class="fas fa-play"></i>
+                    Watch Video
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Popular Destinations</h2>
+                <p class="section-subtitle">Explore our handpicked selection of the world's most beautiful places</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card" data-destination="paris">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paris">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>Paris, France</h3>
+                                <p>The City of Light awaits your discovery</p>
+                                <div class="card-price">From $899</div>
+                                <button class="btn btn-card" onclick="bookDestination('Paris')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="tokyo">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>Tokyo, Japan</h3>
+                                <p>Experience the perfect blend of tradition and modernity</p>
+                                <div class="card-price">From $1,299</div>
+                                <button class="btn btn-card" onclick="bookDestination('Tokyo')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="santorini">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Santorini">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>Santorini, Greece</h3>
+                                <p>Stunning sunsets and crystal-clear waters</p>
+                                <div class="card-price">From $1,199</div>
+                                <button class="btn btn-card" onclick="bookDestination('Santorini')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="bali">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bali">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>Bali, Indonesia</h3>
+                                <p>Tropical paradise with rich culture and spirituality</p>
+                                <div class="card-price">From $699</div>
+                                <button class="btn btn-card" onclick="bookDestination('Bali')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="newyork">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="New York">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>New York, USA</h3>
+                                <p>The city that never sleeps</p>
+                                <div class="card-price">From $1,099</div>
+                                <button class="btn btn-card" onclick="bookDestination('New York')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="dubai">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dubai">
+                        <div class="card-overlay">
+                            <div class="card-content">
+                                <h3>Dubai, UAE</h3>
+                                <p>Luxury and innovation in the desert</p>
+                                <div class="card-price">From $1,499</div>
+                                <button class="btn btn-card" onclick="bookDestination('Dubai')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">Everything you need for the perfect trip</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Flight Booking</h3>
+                    <p>Find the best deals on flights to your dream destinations with our extensive network of airlines.</p>
+                    <button class="btn btn-service" onclick="openServiceModal('Flight Booking')">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Hotel Reservations</h3>
+                    <p>Choose from luxury resorts, boutique hotels, or cozy accommodations that suit your style and budget.</p>
+                    <button class="btn btn-service" onclick="openServiceModal('Hotel Reservations')">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Tour Planning</h3>
+                    <p>Customized itineraries designed by travel experts to make your journey unforgettable.</p>
+                    <button class="btn btn-service" onclick="openServiceModal('Tour Planning')">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Travel Insurance</h3>
+                    <p>Comprehensive coverage to protect your investment and give you peace of mind.</p>
+                    <button class="btn btn-service" onclick="openServiceModal('Travel Insurance')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Travelers Say</h2>
+                <p class="section-subtitle">Real experiences from real adventurers</p>
+            </div>
+            <div class="testimonials-carousel">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Sarah Johnson">
+                        </div>
+                        <div class="testimonial-text">
+                            <p>"Wanderlust made our honeymoon absolutely magical! Every detail was perfect, from the romantic dinner in Paris to the sunset cruise in Santorini."</p>
+                            <h4>Sarah Johnson</h4>
+                            <span>Honeymoon Traveler</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Michael Chen">
+                        </div>
+                        <div class="testimonial-text">
+                            <p>"The cultural tour of Japan was incredible! Our guide was knowledgeable and the experiences were authentic. Highly recommend!"</p>
+                            <h4>Michael Chen</h4>
+                            <span>Cultural Explorer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Emily Rodriguez">
+                        </div>
+                        <div class="testimonial-text">
+                            <p>"Bali was a spiritual journey I'll never forget. The yoga retreat and temple visits were transformative. Thank you Wanderlust!"</p>
+                            <h4>Emily Rodriguez</h4>
+                            <span>Wellness Traveler</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn prev" onclick="changeTestimonial(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentTestimonial(1)"></span>
+                    <span class="dot" onclick="currentTestimonial(2)"></span>
+                    <span class="dot" onclick="currentTestimonial(3)"></span>
+                </div>
+                <button class="carousel-btn next" onclick="changeTestimonial(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Plan Your Adventure</h2>
+                <p class="section-subtitle">Get in touch and let's create your perfect trip</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@wanderlust.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>123 Travel Street, Adventure City</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <select id="destination" name="destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="paris">Paris, France</option>
+                            <option value="tokyo">Tokyo, Japan</option>
+                            <option value="santorini">Santorini, Greece</option>
+                            <option value="bali">Bali, Indonesia</option>
+                            <option value="newyork">New York, USA</option>
+                            <option value="dubai">Dubai, UAE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Tell us about your dream trip" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Wanderlust</span>
+                    </div>
+                    <p>Making your travel dreams come true, one destination at a time.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Hotel Reservations</a></li>
+                        <li><a href="#">Tour Planning</a></li>
+                        <li><a href="#">Travel Insurance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> hello@wanderlust.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Wanderlust Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVideoModal()">&times;</span>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeServiceModal()">&times;</span>
+            <h3 id="serviceTitle"></h3>
+            <div id="serviceContent"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h3>Book Your Trip to <span id="bookingDestination"></span></h3>
+            <form class="booking-form" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <input type="text" id="bookingName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="bookingEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <select id="bookingGuests" required>
+                        <option value="">Number of Guests</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5+">5+ Guests</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="travel-script.js"></script>
+</body>
+</html>
